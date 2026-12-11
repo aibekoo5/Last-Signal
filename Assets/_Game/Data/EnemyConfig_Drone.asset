@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a027c028919f1e04ca4d9bf46375bc9f, type: 3}
+  m_Name: EnemyConfig_Drone
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyConfig
+  health: 4
+  walkSpeed: 1.8
+  chaseSpeed: 3.2
+  patrolDistance: 3
+  detectRange: 8
+  loseRange: 12
+  alertRange: 7
+  keepDistance: 4.5
+  attackRange: 7
+  attackWarning: 0.4
+  recoverTime: 0.2
+  cooldown: 1.4
+  damage: 1
+  touchPause: 2
+  dashes: 1
+  timeBetweenDashes: 0.25
+  dashSpeed: 9
+  dashTime: 0.35
+  bullets: 1
+  spreadAngle: 0
+  shotsInRow: 3
+  timeBetweenShots: 0.25
+  bulletSpeed: 6
+  turnPerShot: 0
+  leadsTarget: 1
+  rageBelow: 0
+  points: 80
