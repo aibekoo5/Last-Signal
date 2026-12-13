@@ -56,6 +56,23 @@ Entry template:
 
 ## C · Levels + balance: Magzhan Kydyrbai
 
+### 2026-12-10 · Tools hidden under roofs
+- **What I asked:** Put the repair tools inside houses, with a roof that fades when the player walks in.
+- **Where the AI was wrong:** The idea looked good in the editor, but on the phone the player could not see the tools, the enemies inside or the walls, and players walked past houses without knowing there was something inside.
+- **What I fixed and why:** We removed all roofs (HouseRoof deleted). The buildings are now ruined, without roofs, so the inside is always visible. The objective arrow points to the nearest tool, so the player knows where to go.
+- **Commit / PR:** 3ecb503 "Levels: add scenes of the three levels", PR #4
+
+### 2026-12-09 · Checking the maps automatically
+- **What I asked:** Three text maps and a script that turns them into scenes.
+- **Where the AI was wrong:** In one early map a tool was placed in a room whose door was closed by a wall, so the level could not be finished. The AI did not notice it until the play test bot got stuck.
+- **What I fixed and why:** Tools/gen_levels.py now checks every map: the number of items, that every tool is inside a building and that everything can be reached from the start. It stops with an error, so a broken map never gets into a scene.
+- **Commit / PR:** aab78e3 "Levels: add three text maps and tiles", PR #3
+
+### 2026-12-08 · Buildings too big, maps too small
+- **What I asked:** Ruined buildings, trees and machines for the levels.
+- **Where the AI was wrong:** The buildings were so big that one level was almost only buildings, and the trees were placed in a regular grid, so the outdoor part looked fake.
+- **What I fixed and why:** I made the buildings and items smaller, added 8 kinds of ruined buildings and machines, made the maps bigger (84×58 up to 112×76) and placed the trees irregularly. The numbers for each level are in Docs/balance.md.
+- **Commit / PR:** f4e4067 "Levels: add ruined buildings, trees and machines", PR #3
 
 ## Shared: Core and release
 
