@@ -32,7 +32,26 @@ Entry template:
 - **What I fixed and why:** I wrote `HoldButton`, which knows if a finger is on it (pointer down / up). The movement vector is now clamped to length 1. The joystick appears where the thumb lands, so the player does not have to look for it.
 - **Commit / PR:** 2d9a2f2 "Player: add joystick and fire button", PR #1
 
+
 ## B · Enemies + AI: Akzhol Nurtai
+
+### 2026-12-08 · Enemies were too easy and the whole level woke up at once
+- **What I asked:** Make the robots harder: they should call each other, the drones should aim ahead, and add a stronger robot.
+- **Where the AI was wrong:** In its first version every enemy that noticed the player called the others, and those called more. One shot woke up the whole map and 12 robots came at the same time. Its drones also shot straight at the player, so it was enough to keep walking to never get hit.
+- **What I fixed and why:** Only the first enemy calls the others within alertRange; the called ones do not call further. Drones with leadsTarget aim where the player will be. I added the Heavy Robot (3 dashes) and rage below 40–50% health. Every attack now takes 1 heart, so the game is hard but fair.
+- **Commit / PR:** 26fdcc4 "Enemies: add Guard Robot and Heavy Robot", 766c817 "Enemies: add Drone and Big Drone", PR #2
+
+### 2026-12-07 · Robots got stuck at walls and trees
+- **What I asked:** Patrol, chase and attack states, with enemies that go around obstacles.
+- **Where the AI was wrong:** It used a circle cast as wide as the enemy body. When a robot already touched a wall, the cast was blocked in every direction and the robot stood still forever. It also offered full A* path finding, which was too much for our time.
+- **What I fixed and why:** The cast is now thinner than the body. If the straight way is blocked, the enemy tries 35°, 70° and 105° to both sides and takes the first free one. In a deep dead end it gives up and goes back to Patrol. It is not perfect path finding, but it is simple and I can explain it.
+- **Commit / PR:** 12c2fc2 "Enemies: add patrol, chase and attack", PR #2
+
+### 2026-12-07 · Numbers in ScriptableObjects
+- **What I asked:** A state enum and a settings asset for every enemy type.
+- **Where the AI was wrong:** The first draft had speeds and ranges written in the code of RobotAI and DroneAI. Our rule says all gameplay numbers are in ScriptableObjects, and Magzhan needs to change them for balance without touching my code.
+- **What I fixed and why:** Every number went into EnemyConfig. EnemyBase owns the states, RobotAI and DroneAI only describe the attack.
+- **Commit / PR:** 562f13a "Enemies: add states and EnemyConfig", PR #2
 
 
 ## C · Levels + balance: Magzhan Kydyrbai
