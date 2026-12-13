@@ -1,10 +1,11 @@
+**Team:** Mayak Group.
 # Last Signal
 
 A 2D top-down shooter for Android phones. A storm broke the radio antennas and left the valley without a connection. Arman, a young radio amateur, explores 3 levels, shoots faulty robots, finds the repair tools and brings the signal back.
 
 Final project for Game Development Fundamentals (CSS4008), Narxoz University.
 
-**Status:** playable from the menu to the end of level 3. Still to do: test on 3 phones, signed build on those phones, privacy policy online.
+**Status:** version 1.0.0, finished. Signed build tested on 3 phones: Samsung S25, Samsung A55, Samsung A32. Privacy policy: https://aibekoo5.github.io/Last-Signal/privacy.html
 
 ## Engine
 
