@@ -14,8 +14,52 @@ Entry template:
 
 ## A · Player + controls: Aibek Kemel
 
+### 2026-12-08 · Hearts did not show at the start of a level
+- **What I asked:** A `PlayerHealth` script with hearts, a short invincibility after a hit, healing from first-aid kits, and an event when the player dies.
+- **Where the AI was wrong:** It sent the "hearts changed" event in `Awake`. The HUD subscribes in its own `OnEnable`, which can run later, so at the start of a level the HUD showed no hearts until the first hit.
+- **What I fixed and why:** I moved the first event to `Start`. By then every script has run `OnEnable`, so the HUD always gets the starting number of hearts. I left a comment in the code so nobody moves it back.
+- **Commit / PR:** fd7ad1d "Player: add health and the player prefab", PR #1
+
+### 2026-12-07 · Auto-aim instead of a second stick
+- **What I asked:** Shooting for a top-down game on a phone.
+- **Where the AI was wrong:** Its first idea was a second stick on the right side for aiming, like on a console. On a small phone screen it is hard to walk and aim with two thumbs at the same time. Its line-of-sight check also used a thin ray, so the auto-aim "saw" enemies whose bullets then hit the corner of a wall.
+- **What I fixed and why:** The blaster now aims at the nearest visible enemy by itself; without one it fires where the player walks. I changed the check to a circle cast with the width of the bullet, so the game aims only where a bullet can really pass. I also flip the gun sprite on the left side, because it was upside down.
+- **Commit / PR:** 4941f2d "Player: add walking and shooting with auto-aim", PR #1
+
+### 2026-12-07 · The fire button fired only once
+- **What I asked:** An on-screen joystick and a fire button that keeps firing while it is held.
+- **Where the AI was wrong:** It used a normal UI `Button`. A `Button` reacts only when the finger is lifted, so holding it fired one shot. The diagonal movement was also faster than straight movement (length 1.41 instead of 1).
+- **What I fixed and why:** I wrote `HoldButton`, which knows if a finger is on it (pointer down / up). The movement vector is now clamped to length 1. The joystick appears where the thumb lands, so the player does not have to look for it.
+- **Commit / PR:** 2d9a2f2 "Player: add joystick and fire button", PR #1
+
 ## B · Enemies + AI: Akzhol Nurtai
+
 
 ## C · Levels + balance: Magzhan Kydyrbai
 
+
 ## Shared: Core and release
+
+### 2026-12-11 · The editor folder broke partial branches
+- **What I asked:** Split the finished game into commits of three members.
+- **Where the AI was wrong:** `Assets/_Game/Editor` (builders, play test, APK build) uses the code of all three parts. If it is committed together with one part, the other branches do not compile.
+- **What I fixed and why:** The Editor folder is committed last, after all three PRs were merged into `main`.
+- **Commit / PR:** 7dd7c46 "Editor: add builders, play test and APK build"
+
+### 2026-12-11 · Top-down instead of a platformer
+- **What we asked:** The first plan in the GDD was a side-view platformer. After playing it, we asked to change it to a top-down shooter.
+- **Where the AI was wrong:** It built the platformer exactly as written, with jumping and stomping, even though on a phone with a joystick jumping was hard to control. The GDD also had contradictions that it listed but did not resolve.
+- **What I fixed and why:** The game is now seen from above: gravity scale 0 on every `Rigidbody2D`, pivots at the feet, sorting by Y. The player collects 4 tools per level and shoots enemies. The rest of the GDD was updated; the old version is kept as a backup outside the repository.
+- **Commit / PR:** 49d48df "Docs: game design document and rules"
+
+### 2026-12-06 · Unity added analytics packages back
+- **What I asked:** Project settings and a clean package list.
+- **Where the AI was wrong:** Without `packages-lock.json` Unity added Analytics, Purchasing and Collab back when the project was opened. The AI did not warn about it. Our privacy policy says the game collects no data, so these packages must not be in the build.
+- **What I fixed and why:** We removed them and committed `packages-lock.json`, so every member opens the same set of packages.
+- **Commit / PR:** 7ba06ae "Project: Unity settings, packages and .gitignore"
+
+### 2026-12-06 · Static events in Play Mode without domain reload
+- **What I asked:** `GameEvents`, `IDamageable`, a bullet pool, saving and scene loading.
+- **Where the AI was wrong:** With "Enter Play Mode without domain reload", static events kept old subscribers from the previous run, so after the second Play one death was counted twice.
+- **What I fixed and why:** Every static field and event is reset in a `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]` method. This rule is now in `CLAUDE.md`. Bullets are fired only through `ProjectilePool`, never with `Instantiate`.
+- **Commit / PR:** 5e79f86 "Core: events, damage, bullets, saving and scene loading"
